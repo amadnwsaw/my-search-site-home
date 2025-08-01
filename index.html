@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>搜尋網站</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+    }
+    input {
+      padding: 10px;
+      width: 300px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #results {
+      margin-top: 30px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>簡易搜尋引擎</h1>
+  <input type="text" id="searchBox" placeholder="輸入關鍵字...">
+  <button onclick="search()">搜尋</button>
+
+  <div id="results"></div>
+
+  <script>
+    const data = [
+      { name: "火影忍者", info: "關於忍者的故事" },
+      { name: "海賊王", info: "尋找One Piece的冒險" },
+      { name: "鬼滅之刃", info: "炭治郎的戰鬥之旅" },
+      { name: "進擊的巨人", info: "巨人入侵人類城牆" },
+      { name: "Google", info: "全球最知名搜尋引擎之一" }
+    ];
+
+    function search() {
+      const keyword = document.getElementById("searchBox").value.toLowerCase();
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = "";
+
+      const matched = data.filter(item =>
+        item.name.toLowerCase().includes(keyword)
+      );
+
+      if (matched.length === 0) {
+        resultsDiv.innerHTML = "找不到結果 😢";
+      } else {
+        matched.forEach(item => {
+          resultsDiv.innerHTML += `<div><strong>${item.name}</strong><p>${item.info}</p></div><hr>`;
+        });
+      }
+    }
+  </script>
+</body>
+</html>
+<script>
+  const data = [
+    { name: "火影忍者", info: "這是一部關於忍者的經典動漫。" },
+    { name: "鬼滅之刃", info: "炭治郎和妹妹的感人故事。" },
+    { name: "進擊的巨人", info: "巨人 vs 人類的壯烈戰爭。" },
+    { name: "海賊王", info: "尋找One Piece的海上冒險。" },
+    { name: "死亡筆記本", info: "天才與死神的心理戰。" },
+    { name: "名偵探柯南", info: "少年偵探破解各種離奇案件。" },
+    { name: "SPY×FAMILY", info: "一家三口其實都有秘密身份！" },
+    { name: "排球少年", info: "熱血的排球比賽與友情故事。" },
+    { name: "刀劍神域", info: "進入虛擬世界戰鬥的科幻故事。" },
+    { name: "咒術迴戰", info: "術師與咒靈的戰鬥與黑暗世界。" }
+  ];
+
+  function search() {
+    const keyword = document.getElementById("searchBox").value.toLowerCase();
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.innerHTML = "";
+
+    const filtered = data.filter(item => item.name.toLowerCase().includes(keyword));
+
+    if (filtered.length === 0) {
+      resultsDiv.innerHTML = "找不到結果";
+    } else {
+      filtered.forEach(item => {
+        resultsDiv.innerHTML += `<h3>${item.name}</h3><p>${item.info}</p>`;
+      });
+    }
+  }
+</script>
